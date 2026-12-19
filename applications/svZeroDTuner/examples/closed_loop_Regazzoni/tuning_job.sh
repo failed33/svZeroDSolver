@@ -50,7 +50,7 @@ module load cmake
 
 # Relative paths (submit from this directory)
 VENV_DIR="../../venv"
-REQUIREMENTS="../../requirements.txt"
+TUNER_ROOT="../.."
 SVZEROD_ROOT="../../../.."   # svZeroDSolver repo root (for pip install -e svzerod)
 
 # Check if virtual environment exists and has Python; if not, create and install
@@ -58,10 +58,9 @@ if [[ ! -f "$VENV_DIR/bin/python" ]]; then
     echo "Virtual environment not found at $VENV_DIR. Creating and installing dependencies..."
     python3 -m venv "$VENV_DIR"
     "$VENV_DIR/bin/pip" install --upgrade pip
-    # Install pip packages from requirements
-    "$VENV_DIR/bin/pip" install -r "$REQUIREMENTS"
     # Install svZeroDSolver from source
     "$VENV_DIR/bin/pip" install -e "$SVZEROD_ROOT"
+    "$VENV_DIR/bin/pip" install -e "$TUNER_ROOT"
     echo "Virtual environment ready."
 else
     echo "Using existing virtual environment at $VENV_DIR"
